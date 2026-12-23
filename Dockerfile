@@ -1,0 +1,10 @@
+FROM python:3.12-alpine
+WORKDIR /site
+COPY deploy-final.zip .
+RUN python -c "import zipfile; zipfile.ZipFile('deploy-final.zip').extractall('.')" && rm deploy-final.zip
+CMD ["sh", "-c", "python -m http.server ${PORT:-8080} --bind 0.0.0.0"]
+
+
+
+
+
